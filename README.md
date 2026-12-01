@@ -15,11 +15,11 @@ Herramienta web educativa e interactiva diseñada para la asignatura de **Cálcu
   - Polinomio en LaTeX y su código fuente copiable; desglose término a término por órdenes.
 - **Evaluación Numérica Vectorizada con NumPy:** Malla según el radio de vecindad y la resolución elegidos, compilada con `sp.lambdify`, con recorte robusto de asíntotas por percentiles (2–98 %).
 - **Visor Tridimensional Interactivo con Plotly:**
-  - Superficies superpuestas: $f(x, y)$ en Viridis y $P_n(x, y)$ en paleta cálida con transparencia ajustable.
+  - Superficies superpuestas: $f(x, y)$ en tonos azules y $P_n(x, y)$ en tonos naranja, con transparencia ajustable.
   - Trazador del punto central $(x_0, y_0, f(x_0, y_0))$ y comparador vertical de error puntual en $(x_1, y_1)$.
-  - Superficie 3D del residuo con curva de contorno de tolerancia $E = \epsilon$.
+  - Superficie 3D del residuo (verde → amarillo → rojo) con el plano de tolerancia $z = \epsilon$.
   - Rotación orbital libre, paneo, zoom y lectura de coordenadas al pasar el cursor.
-- **Mapa de Calor del Error:** $\log_{10}(E)$ en escala Turbo con curvas de nivel blancas que delimitan la región de validez.
+- **Mapa de Calor del Error:** $\log_{10}(E)$ en escala verde (E < ε) / rojo (E > ε), con una curva gruesa en $E = \epsilon$ que delimita la región de validez y curvas finas en cada década de error.
 - **Comparador Puntual:** valor exacto, aproximación, error absoluto y error relativo en cualquier punto $(x_1, y_1)$.
 - **Tutor Inteligente con IA (Gemini & DeepSeek):**
   - Generación de explicaciones pedagógicas adaptadas al estado actual de la función y su residuo.
@@ -58,14 +58,14 @@ El proyecto incluye soporte para **Google Gemini** (con nivel gratuito en [Googl
 
    # Clave de Google Gemini (Gratis en https://aistudio.google.com/)
    GEMINI_API_KEY=tu_api_key_aqui
-   GEMINI_MODEL=gemini-1.5-flash
+   GEMINI_MODEL=gemini-3.5-flash-lite
 
    # Clave de DeepSeek (opcional)
    DEEPSEEK_API_KEY=tu_api_key_aqui
    DEEPSEEK_MODEL=deepseek-chat
    ```
 
-> *Nota: También puedes ingresar tu API Key directamente en el campo de texto de la barra lateral de la aplicación web.*
+> *Nota: Las claves solo se leen desde `.env`; la interfaz no tiene campo para ingresarlas. Sin clave, el tutor entrega un diagnóstico analítico local.*
 
 ---
 
@@ -142,16 +142,22 @@ visualizador_taylor/
 ├── ui/
 │   ├── __init__.py
 │   ├── components.py          # Panel lateral, controles y catálogo de presets
+│   ├── explanations.py        # Experimentos guiados, glosario y textos didácticos
+│   ├── intro_1d.py            # Pestaña "Empieza aquí": la idea de Taylor en una variable
 │   ├── latex_display.py       # Renderizado de fórmulas y pasos en LaTeX
 │   ├── plotting_2d.py         # Mapa de calor 2D log10(E) con curvas de nivel
-│   └── plotting_3d.py         # Generación de gráficos espaciales Plotly
+│   ├── plotting_3d.py         # Generación de gráficos espaciales Plotly
+│   └── tabs.py                # Nombres de las pestañas de la interfaz
 ├── tests/
+│   ├── __init__.py
 │   ├── test_ai_tutor.py       # Pruebas del tutor inteligente
 │   ├── test_parser.py         # Pruebas de seguridad y sintaxis
 │   ├── test_taylor.py         # Pruebas de exactitud analítica de polinomios
 │   └── test_numeric.py        # Pruebas de mallas, dimensiones y rendimiento
-├── .env                       # Archivo local de variables de entorno y API keys
+├── .env                       # Archivo local de variables de entorno y API keys (no se versiona)
 ├── .env.example               # Plantilla de variables de entorno de ejemplo
+├── Dockerfile                 # Imagen de producción (usuario sin privilegios y healthcheck)
+├── docker-compose.yml         # Orquestación del contenedor
 ├── PLAN_DE_TRABAJO.md         # Plan de trabajo detallado y checklist de avance
 ├── requirements.txt           # Dependencias fijadas del proyecto
 └── README.md                  # Documentación del sistema

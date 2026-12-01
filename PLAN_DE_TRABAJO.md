@@ -38,11 +38,15 @@ flowchart LR
     ├── ui/
     │   ├── __init__.py
     │   ├── components.py          # Widgets y sidebar
+    │   ├── explanations.py        # Experimentos guiados y glosario
+    │   ├── intro_1d.py            # Intro en una variable
     │   ├── latex_display.py       # Fórmulas y pasos matemáticos
     │   ├── plotting_2d.py         # Mapa de calor 2D log10(E) con curvas de nivel
-    │   └── plotting_3d.py         # Gráficas tridimensionales Plotly
+    │   ├── plotting_3d.py         # Gráficas tridimensionales Plotly
+    │   └── tabs.py                # Nombres de las pestañas
     ├── tests/
     │   ├── __init__.py
+    │   ├── test_ai_tutor.py
     │   ├── test_parser.py
     │   ├── test_taylor.py
     │   └── test_numeric.py
@@ -156,7 +160,7 @@ flowchart LR
   - [x] Gestión limpia y segura de llaves en archivo `.env` (sin saturar la barra lateral de la interfaz).
   - [x] Diagnóstico pedagógico automatizado y fallback analítico sin necesidad de API Key obligatoria.
   - [x] Botón interactivo para explicaciones en tiempo real y campo de preguntas libres para los estudiantes.
-  - [x] Verificación de conexión en vivo con la API de Google Gemini (20/20 tests pasando).
+  - [x] Verificación de conexión en vivo con la API de Google Gemini (suite completa: 42 pruebas, 41 pasan y 1 se omite sin `GEMINI_API_KEY`).
 
 ---
 
@@ -214,7 +218,7 @@ flowchart LR
 
 ## 5. Criterios de Aceptación (Definition of Done)
 
-- [x] **Cálculo Exacto:** Las derivadas y polinomios calculados coinciden al 100% con los resultados analíticos para polinomios, funciones trigonométricas y exponenciales (16/16 tests passing).
+- [x] **Cálculo Exacto:** Las derivadas y polinomios calculados coinciden al 100% con los resultados analíticos para polinomios, funciones trigonométricas y exponenciales (pruebas de `test_taylor.py` en verde dentro de la suite de 42).
 - [x] **Manejo Seguro de Errores:** Cualquier expresión no válida o discontinuidad genera mensajes pedagógicos sin romper la aplicación ni exponer un `Traceback`.
 - [x] **Rendimiento Reactivo:** La manipulación de controles actualiza la vista tridimensional en menos de 500 milisegundos (verificado en test de rendimiento).
 - [x] **Claridad Visual e Intuitiva:** El estudiante puede distinguir claramente la superficie original de la aproximación y delimitar visualmente la zona donde el error supera la tolerancia seleccionada.

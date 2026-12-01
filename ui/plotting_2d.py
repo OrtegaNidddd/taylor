@@ -16,7 +16,7 @@ def build_error_heatmap_figure(
     point_cmp: PointComparisonResult | None = None,
 ) -> go.Figure:
     """
-    Construye el mapa de calor logarítmico log10(E) (escala Turbo) del error absoluto
+    Construye el mapa de calor logarítmico log10(E) del error absoluto
     E(x, y), en escala verde (la copia sirve, E < ε) / rojo (falla, E > ε), con curvas de nivel:
       - una curva gruesa en E = ε que delimita la región de validez,
       - curvas finas en cada década de error.
